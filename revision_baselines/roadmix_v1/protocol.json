@@ -1,0 +1,313 @@
+{
+  "version": "RoadMix-v1.2",
+  "task": "Recover latent travel-demand mixture components from observed road-constrained trips.",
+  "graph": "redata/wuhan_drive_network.graphml",
+  "bbox_lon_lat": [
+    114.23,
+    30.56,
+    114.33,
+    30.66
+  ],
+  "environment": "Real OSM road geometry; explicitly simulated shared land-use and POI field, not the measured Wuhan POI inventory.",
+  "environment_seeds": [
+    2026112001,
+    2026112002
+  ],
+  "training_seeds": [
+    42,
+    3407,
+    2024,
+    2025,
+    31415
+  ],
+  "K": 8,
+  "grid": [
+    6,
+    6
+  ],
+  "formal_per_class": {
+    "train": 2000,
+    "val": 500,
+    "test": 1000
+  },
+  "preflight_per_class": {
+    "train": 24,
+    "val": 12,
+    "test": 12
+  },
+  "sequence_points": [
+    96,
+    112
+  ],
+  "od_centroid_distance_metres": [
+    1800,
+    8500
+  ],
+  "routing": "Directed shortest paths with road-type preferences and random positive edge costs. NetworkX for the small preflight, CSR Dijkstra for the generated cohorts.",
+  "road_cost_preferences": [
+    [
+      0.85,
+      1.15
+    ],
+    [
+      0.85,
+      1.15
+    ],
+    [
+      1.15,
+      0.85
+    ],
+    [
+      1.0,
+      1.0
+    ],
+    [
+      0.8,
+      1.2
+    ],
+    [
+      0.8,
+      1.2
+    ],
+    [
+      1.15,
+      0.85
+    ],
+    [
+      1.0,
+      1.0
+    ]
+  ],
+  "road_cost_preference_columns": [
+    "arterial",
+    "local"
+  ],
+  "departure": "Wrapped normal clock times; class is sampled before time and OD. All components have overlapping support.",
+  "class_prior": "balanced finite mixture; shuffled IDs independent of class",
+  "functional_groups": [
+    "residential",
+    "employment",
+    "service",
+    "transport",
+    "institution",
+    "leisure"
+  ],
+  "poi_category_count": 12,
+  "poi_field": "Six spatially autocorrelated shared functional fields; each contributes two POI categories with a fixed global cross-category background. No state-specific POI template.",
+  "demand_background": 0.02,
+  "functional_preference_power": 2.0,
+  "preflight_revision_note": "v1.0 produced generator-known OD/time MAP about 0.703 before model training. A disclosed pre-model structural check tested powers 2/4/6 with background 0.02: expected MAP 0.9036/0.9776/0.9865 on environment 2026112001. Choose the weakest tested preference, 2, rather than the nearly deterministic alternatives. No learned-method scores used.",
+  "patterns": [
+    {
+      "id": 0,
+      "name": "morning_residential_to_employment_tendency",
+      "origin": [
+        0.78,
+        0.06,
+        0.04,
+        0.04,
+        0.04,
+        0.04
+      ],
+      "destination": [
+        0.04,
+        0.78,
+        0.04,
+        0.04,
+        0.06,
+        0.04
+      ],
+      "hour": 8.0,
+      "hour_sd": 1.25
+    },
+    {
+      "id": 1,
+      "name": "evening_employment_to_residential_tendency",
+      "origin": [
+        0.04,
+        0.78,
+        0.04,
+        0.04,
+        0.06,
+        0.04
+      ],
+      "destination": [
+        0.78,
+        0.06,
+        0.04,
+        0.04,
+        0.04,
+        0.04
+      ],
+      "hour": 18.0,
+      "hour_sd": 1.25
+    },
+    {
+      "id": 2,
+      "name": "daytime_residential_to_service_tendency",
+      "origin": [
+        0.78,
+        0.06,
+        0.04,
+        0.04,
+        0.04,
+        0.04
+      ],
+      "destination": [
+        0.04,
+        0.04,
+        0.78,
+        0.04,
+        0.04,
+        0.06
+      ],
+      "hour": 11.5,
+      "hour_sd": 1.5
+    },
+    {
+      "id": 3,
+      "name": "evening_residential_to_service_tendency",
+      "origin": [
+        0.78,
+        0.06,
+        0.04,
+        0.04,
+        0.04,
+        0.04
+      ],
+      "destination": [
+        0.04,
+        0.04,
+        0.78,
+        0.04,
+        0.04,
+        0.06
+      ],
+      "hour": 19.0,
+      "hour_sd": 1.5
+    },
+    {
+      "id": 4,
+      "name": "morning_transport_to_employment_tendency",
+      "origin": [
+        0.04,
+        0.06,
+        0.04,
+        0.78,
+        0.04,
+        0.04
+      ],
+      "destination": [
+        0.04,
+        0.78,
+        0.04,
+        0.04,
+        0.06,
+        0.04
+      ],
+      "hour": 8.0,
+      "hour_sd": 1.25
+    },
+    {
+      "id": 5,
+      "name": "evening_employment_to_transport_tendency",
+      "origin": [
+        0.04,
+        0.78,
+        0.04,
+        0.04,
+        0.06,
+        0.04
+      ],
+      "destination": [
+        0.04,
+        0.06,
+        0.04,
+        0.78,
+        0.04,
+        0.04
+      ],
+      "hour": 18.0,
+      "hour_sd": 1.25
+    },
+    {
+      "id": 6,
+      "name": "daytime_residential_to_institution_tendency",
+      "origin": [
+        0.78,
+        0.06,
+        0.04,
+        0.04,
+        0.04,
+        0.04
+      ],
+      "destination": [
+        0.04,
+        0.06,
+        0.04,
+        0.04,
+        0.78,
+        0.04
+      ],
+      "hour": 11.5,
+      "hour_sd": 1.5
+    },
+    {
+      "id": 7,
+      "name": "late_service_to_residential_tendency",
+      "origin": [
+        0.04,
+        0.04,
+        0.78,
+        0.04,
+        0.04,
+        0.06
+      ],
+      "destination": [
+        0.78,
+        0.06,
+        0.04,
+        0.04,
+        0.04,
+        0.04
+      ],
+      "hour": 22.0,
+      "hour_sd": 1.5
+    }
+  ],
+  "observation_conditions": {
+    "clean": {
+      "gps_sigma_m": 0.0,
+      "drop_fraction": 0.0,
+      "clock_shift_sd_min": 0.0,
+      "poi_count": 1000
+    },
+    "standard": {
+      "gps_sigma_m": 8.0,
+      "drop_fraction": 0.05,
+      "clock_shift_sd_min": 5.0,
+      "poi_count": 150
+    },
+    "stress": {
+      "gps_sigma_m": 15.0,
+      "drop_fraction": 0.15,
+      "clock_shift_sd_min": 10.0,
+      "poi_count": 60
+    }
+  },
+  "primary_condition": "standard",
+  "contamination": "No separate noise class or label-based removal of observations.",
+  "split_rule": "Independent simulated trips, assigned before observation perturbations. All noisy views of one latent trip stay in the same split. No latent-trip ID, class, clock/OD generator parameter or label-dependent weight is a model feature.",
+  "metrics": "Test NMI, ARI, UACC, Purity; report all five seeds, paired differences and sample SD. Fit transforms, vocabularies and clustering on train only.",
+  "data_acceptance": {
+    "connected_directed_paths": true,
+    "time_monotonic_seconds": true,
+    "max_path_geometry_join_error_m": 5.0,
+    "no_cross_split_trip_fingerprints": true,
+    "all_poi_vectors_valid": true,
+    "no_unique_class_poi_templates": true,
+    "identical_component_distributions_forbidden": true,
+    "minimum_generator_known_MAP": 0.85,
+    "oracle_identifiability": "Compute generator-known OD/time posterior accuracy and conditional class entropy before any model training. This uses privileged latent OD zones/clock, not an unsupervised baseline or a prediction of model accuracy. It is not an upper bound for the full task, which also contains mechanism-dependent path choice. No acceptance gate depends on STSMC-DTC beating a comparator."
+  }
+}

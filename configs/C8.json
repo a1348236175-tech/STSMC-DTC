@@ -1,0 +1,15 @@
+{
+  "scene": "C8",
+  "clusters": 8,
+  "environment": 2026112001,
+  "seeds": [
+    42,
+    3407,
+    2024,
+    2025,
+    31415
+  ],
+  "train": 15497,
+  "validation": 3870,
+  "test": 7751
+}

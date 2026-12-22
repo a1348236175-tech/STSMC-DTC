@@ -1,0 +1,159 @@
+{
+  "version": "RoadMix-v2.1-controlled-path-context",
+  "implementation_revision": "Independent pilot and full generation streams; mutually exclusive gateway neighborhoods. Thresholds and environments are not selected by model scores.",
+  "purpose": "Recover declared road-path and contextual mixture components, not real passenger intention.",
+  "environment_seeds": [
+    2026112501,
+    2026112502
+  ],
+  "source_graph": "revision_baselines/runs/roadmix_v12_readycheck_env1/road_network.json",
+  "source_graph_audit": "revision_baselines/runs/roadmix_v12_readycheck_env1/audit.json",
+  "source_road": "redata/wuhan_drive_network.graphml",
+  "legacy_context": "revision_baselines/datasets/roadmix_v12",
+  "scenarios": {
+    "P8": {
+      "K": 8,
+      "label": "2*corridor + route",
+      "question": "Can a method distinguish two intermediate road corridors with the same observed OD, time and endpoint POI?"
+    },
+    "J8": {
+      "K": 8,
+      "label": "4*route + 2*time + destination_context",
+      "question": "Can a method recover crossed route/time/destination-function factors across four nuisance OD corridors?"
+    },
+    "C8": {
+      "K": 8,
+      "policy": "The first generator supplies the C8 reference cohort."
+    }
+  },
+  "per_class": {
+    "train": 2000,
+    "val": 500,
+    "test": 1000
+  },
+  "pilot_per_class": {
+    "train": 40,
+    "val": 20,
+    "test": 20
+  },
+  "corridors": 4,
+  "corridor_selection": "Deterministic seeded geometry/function feasibility only, before learned scores; keep both fixed environment seeds.",
+  "od_distance_m": [
+    3000,
+    6000
+  ],
+  "origin_radius_m": 350,
+  "destination_radius_m": 1000,
+  "gateway_radius_m": 300,
+  "gateway_offset_m": 800,
+  "min_pool_nodes": 12,
+  "max_corridor_candidates": 1200,
+  "max_group_attempts": 600,
+  "max_path_detour": 1.8,
+  "max_pair_length_ratio": 1.5,
+  "edge_jaccard_range": [
+    0.05,
+    0.85
+  ],
+  "edge_cost_log_sd": 0.12,
+  "path_length_m": [
+    1800,
+    16000
+  ],
+  "speed_mps": [
+    4,
+    14
+  ],
+  "sequence_points": [
+    96,
+    112
+  ],
+  "departure_P8": "Uniform minute-of-day; identical within each paired route group.",
+  "departure_J8": {
+    "centres_hour": [
+      8.5,
+      17.5
+    ],
+    "sd_hour": 1.5,
+    "distribution": "wrapped normal; full 2x2x2 factorial per matched group"
+  },
+  "shared_poi_field": {
+    "functional_groups": [
+      "residential",
+      "employment",
+      "service",
+      "transport",
+      "institution",
+      "leisure"
+    ],
+    "hotspots_per_group": 3,
+    "bandwidth_m": 950,
+    "floor": 0.015,
+    "categories": 12,
+    "category_background": 0.01,
+    "main_category_weights": [
+      0.55,
+      0.35
+    ],
+    "field_rule": "Continuous node-location field sampled before classes. No class-specific POI prototype or relabelled fixed-location POI."
+  },
+  "destination_context": {
+    "groups": [
+      "employment_enriched",
+      "service_enriched"
+    ],
+    "functional_share_difference_min": 0.06,
+    "combined_share_min": 0.25,
+    "note": "Select actual endpoint nodes in the same macro destination neighborhood. GPS endpoints may also contain context information; POI is not claimed indispensable."
+  },
+  "matching": "P8 shares endpoints, observed clocks/length/drop mask and observed POI within route pairs. J8 shares clock arrays across route/context, route and GPS across time, POI across route/time for each context. Shared duration chosen within physically feasible speed bounds for all matched paths.",
+  "split": "SHA256 of directed OD node pair assigns 4/7 train,1/7 val,2/7 test; both destination pairs in a J8 group must belong to the same split. All counterfactual paths/times and noise views remain within that split. Opaque randomized IDs and independently shuffled rows; no class or group ID model features.",
+  "observations": {
+    "clean": {
+      "gps_sigma_m": 0,
+      "drop_fraction": 0,
+      "clock_shift_sd_min": 0,
+      "poi_count": 1000
+    },
+    "standard": {
+      "gps_sigma_m": 8,
+      "drop_fraction": 0.05,
+      "clock_shift_sd_min": 5,
+      "poi_count": 150
+    },
+    "stress": {
+      "gps_sigma_m": 15,
+      "drop_fraction": 0.15,
+      "clock_shift_sd_min": 10,
+      "poi_count": 60
+    }
+  },
+  "primary_condition": "standard",
+  "noise_policy": "Observation noise only; no independent random-polyline class and no truth-based training mask.",
+  "gates": {
+    "all_directed_paths_valid": true,
+    "no_repeated_node_path": true,
+    "exclusive_gateway_neighborhoods": true,
+    "independent_pilot_formal_streams": true,
+    "no_cross_split_OD_pair": true,
+    "label_redaction": true,
+    "matching_exact": true,
+    "formal_oov_max": 0.05,
+    "min_train_distinct_paths_per_class": 25,
+    "max_unrepresented_class": 0,
+    "model_ranking_used": false
+  },
+  "diagnostics": "Train-fit KMeans on observed OD, ordered sampled route, periodic time, ordered POI and full blocks. Validation only. Report all scores; no admission threshold requiring any method to win. Exact matched-input ambiguity checks certify limited modality information without a classifier.",
+  "references": [
+    "https://doi.org/10.1002/widm.1511",
+    "https://arxiv.org/abs/2210.05155"
+  ],
+  "paper_task": {
+    "name": "J32",
+    "source": "J8",
+    "environment": 2026112502,
+    "K": 32,
+    "class_rule": "8 * corridor + state_label",
+    "note": "J8 stores the eight within-corridor codes. The scoring layer uses all four corridors. Matched groups are not independent trips."
+  }
+}

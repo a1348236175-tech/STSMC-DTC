@@ -1,0 +1,15 @@
+{
+  "scene": "J32",
+  "clusters": 32,
+  "environment": 2026112502,
+  "seeds": [
+    42,
+    3407,
+    2024,
+    2025,
+    31415
+  ],
+  "train": 16000,
+  "validation": 4000,
+  "test": 8000
+}

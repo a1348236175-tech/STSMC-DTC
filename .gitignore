@@ -1,0 +1,26 @@
+# Keep study inputs and locally generated data out of the source release.
+/redata/*
+!/redata/README.md
+/revision_baselines/datasets/
+/revision_baselines/runs/
+/revision_baselines/runtime_cache/
+/outputs/
+/configs/provenance.json
+*.graphml
+*.pt
+*.pth
+*.npz
+*.npy
+*.pkl
+*.csv
+*.parquet
+*.log
+*.tar
+*.zip
+*.pyz
+__pycache__/
+*.py[cod]
+.venv/
+.env*
+.idea/
+.vscode/
